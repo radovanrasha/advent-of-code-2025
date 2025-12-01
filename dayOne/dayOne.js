@@ -2,7 +2,7 @@ const fs = require("fs");
 
 fs.readFile("input.txt", "utf-8", (e, data) => {
   if (e) console.log("Error:", e);
-  const arr = data.split("\n");
+  const arr = data.trim().split("\n");
 
   //   console.log(arr);
 
@@ -36,14 +36,8 @@ fs.readFile("input.txt", "utf-8", (e, data) => {
         console.log(currentNum, num);
 
         currentNum = currentNum - num;
-        // console.log('aaaaa', currentNum);
-
-        currentNum = Number(currentNum.toString().slice(-2));
-
-        console.log("aaaaa", currentNum);
-
-        if (currentNum > 0) {
-          currentNum = 100 - currentNum;
+        while (currentNum < 0) {
+          currentNum += 100;
         }
         console.log(currentNum);
         if (currentNum === 0) {
